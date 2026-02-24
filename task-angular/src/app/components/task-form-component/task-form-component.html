@@ -1,0 +1,13 @@
+<form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="form-container">
+    <input formControlName="title" placeholder="Título de la tarea (mín. 3 letras)">
+
+    <select formControlName="priority">
+        <option value="low">Baja</option>
+        <option value="medium">Media</option>
+        <option value="high">Alta</option>
+    </select>
+
+    <input type="date" formControlName="due_date">
+
+    <button type="submit" [disabled]="taskForm.invalid">Crear Tarea</button>
+</form>

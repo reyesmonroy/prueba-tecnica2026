@@ -1,0 +1,57 @@
+# ##########################
+# Dependencias y Paquetes
+# ##########################
+node_modules/
+dist/
+tmp/
+out-tsc/
+bazel-out/
+
+# ##########################
+# Angular (Frontend)
+# ##########################
+# Caché de compilación y recursos generados
+.angular/
+.cache/
+.sass-cache/
+
+# Logs de error y ejecución
+npm-debug.log
+yarn-error.log
+pnpm-debug.log
+
+# Archivos de configuración local de Angular
+.editorconfig
+.browserslistrc
+
+# ##########################
+# Node.js (Backend)
+# ##########################
+# Variables de entorno (¡MUY IMPORTANTE!)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs de la aplicación
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ##########################
+# IDEs y Editores de Código
+# ##########################
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# ##########################
+# Testing
+# ##########################
+/coverage/
+.nyc_output/

@@ -1,0 +1,75 @@
+<div class="task-page">
+  <app-task-form-component [currentTasks]="tasks()" (taskCreated)="loadTasks()"></app-task-form-component>
+
+  <div class="list-container">
+    <div class="toolbar">
+      <input 
+        type="text" 
+        placeholder="Buscar tarea..." 
+        [(ngModel)]="searchTerm" 
+        (input)="onFilterChange()"
+      >
+      
+      <select [(ngModel)]="statusFilter" (change)="onFilterChange()">
+        <option value="">Todos los estados</option>
+        <option value="in_progress">En Progreso</option>
+        <option value="completed">Completadas</option>
+        <option value="cancelled">Canceladas</option>
+      </select>
+    </div>
+
+    <table class="task-table">
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Estado</th>
+          <th>Prioridad</th>
+          <th>Fecha Límite</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (task of tasks(); track task.id) {
+          <tr [class.completed]="task.status === 'completed'">
+            <td>{{ task.title }}</td>
+            <td>
+              <span class="status-tag" [attr.data-status]="task.status">
+                {{ task.status }}
+              </span>
+            </td>
+            <td>{{ task.priority }}</td>
+            <td>{{ task.due_date | date:'shortDate' }}</td>
+            <td class="actions">
+              @if (task.status !== 'completed') {
+                <button class="btn-done" (click)="updateStatus(task.id, 'completed')" title="Marcar como hecha">✅</button>
+              }
+              @if (task.status !== 'cancelled') {
+                <button class="btn-cancel" (click)="updateStatus(task.id, 'cancelled')" title="Cancelar tarea">🚫</button>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="empty-msg">No se encontraron tareas con estos criterios.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="pagination">
+      <button 
+        [disabled]="currentPage() === 1" 
+        (click)="prevPage()">
+        Anterior
+      </button>
+      
+      <span>Página {{ currentPage() }} de {{ totalPages() || 1 }}</span>
+      
+      <button 
+        [disabled]="currentPage() >= totalPages()" 
+        (click)="nextPage()">
+        Siguiente
+      </button>
+    </div>
+  </div>
+</div>
